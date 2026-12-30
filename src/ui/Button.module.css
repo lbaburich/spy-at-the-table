@@ -1,4 +1,5 @@
 .main,
+.panel,
 .dark,
 .outline,
 .text {
@@ -24,6 +25,11 @@
   cursor: default;
 }
 
+.panel {
+  background: var(--panel);
+  color: var(--white);
+}
+
 .dark {
   background: var(--black);
   color: var(--white);
@@ -44,7 +50,8 @@
   text-decoration: underline;
 }
 
-.main:focus-visible {
+.main:focus-visible,
+.panel:focus-visible {
   outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }

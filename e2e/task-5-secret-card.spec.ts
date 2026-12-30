@@ -380,7 +380,7 @@ test('the next player starts with a hidden card and no "Done"', async ({ page })
   await expect(doneButton(page)).toHaveCount(0);
 });
 
-test('the last player sees "Done, start the round", which does nothing yet', async ({ page }) => {
+test('"Done, start the round" leaves no card behind', async ({ page }) => {
   await openLocationCard(page);
   await look(page);
   await passOn(page);
@@ -390,8 +390,12 @@ test('the last player sees "Done, start the round", which does nothing yet', asy
   await page.clock.runFor(500);
   await page.getByRole('button', { name: 'Done, start the round' }).click();
 
-  await expect(page.getByText('Player 3 of 3')).toBeVisible();
-  await expectHidden(page);
+  await expect(page.getByRole('timer')).toBeVisible();
+  // The round screen speaks to the spy, so the whole-page check for that word does not fit here.
+  await expect(page.getByText('You are')).toHaveCount(0);
+  for (const location of LOCATIONS) {
+    await expect(page.getByRole('main')).not.toContainText(location);
+  }
 });
 
 test('back, forward and refresh do not bring the card back', async ({ page, finger }) => {

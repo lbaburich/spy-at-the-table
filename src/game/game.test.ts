@@ -71,11 +71,38 @@ test('passOn hands the phone to the next player for 15 new seconds', () => {
   });
 });
 
-test('the last player keeps their card after passOn', () => {
-  const last = playAll(start, handoverDone, passOn, handoverDone, passOn, handoverDone);
+const toLastCard: Action[] = [start, handoverDone, passOn, handoverDone, passOn, handoverDone];
+const pause: Action = { type: 'pause', now: 110_000 };
+const resume: Action = { type: 'resume', now: 200_000 };
+const endRound: Action = { type: 'endRound' };
 
-  expect(last).toMatchObject({ screen: 'card', playerIndex: 2 });
-  expect(play(last, passOn)).toBe(last);
+test('passOn from the last player starts the round with the clock running', () => {
+  expect(playAll(...toLastCard, passOn)).toEqual({
+    screen: 'round',
+    settings,
+    deal,
+    clock: { endsAt: 530_000, remainingMs: 480_000 },
+  });
+});
+
+test('pause stops the clock of the round and resume starts it from the same time', () => {
+  expect(playAll(...toLastCard, passOn, pause)).toMatchObject({
+    screen: 'round',
+    clock: { endsAt: null, remainingMs: 420_000 },
+  });
+  expect(playAll(...toLastCard, passOn, pause, resume)).toMatchObject({
+    screen: 'round',
+    clock: { endsAt: 620_000, remainingMs: 420_000 },
+  });
+});
+
+test('endRound opens the accusation once', () => {
+  const accuse = playAll(...toLastCard, passOn, endRound);
+
+  expect(accuse).toEqual({ screen: 'accuse', settings, deal });
+  expect(play(accuse, endRound)).toBe(accuse);
+  expect(play(accuse, pause)).toBe(accuse);
+  expect(play(accuse, resume)).toBe(accuse);
 });
 
 test('an action that does not belong to the screen changes nothing', () => {
@@ -91,4 +118,12 @@ test('an action that does not belong to the screen changes nothing', () => {
   expect(play(handover, { type: 'changeSettings', settings })).toBe(handover);
   expect(play(card, handoverDone)).toBe(card);
   expect(play(card, start)).toBe(card);
+  expect(play(card, endRound)).toBe(card);
+  expect(play(card, pause)).toBe(card);
+
+  const round = playAll(...toLastCard, passOn);
+  expect(play(round, passOn)).toBe(round);
+  expect(play(round, resume)).toBe(round);
+  const paused = play(round, pause);
+  expect(play(paused, pause)).toBe(paused);
 });

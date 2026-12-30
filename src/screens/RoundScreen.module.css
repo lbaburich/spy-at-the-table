@@ -1,0 +1,103 @@
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+}
+
+.screen p {
+  margin: 0;
+}
+
+.screen .tip {
+  color: var(--grey);
+}
+
+/* In the middle of the room that is left, with the buttons at the bottom of the phone. */
+.text {
+  margin: auto 0;
+  min-width: 0;
+}
+
+/* 176px, or less where the time would not fit: "30:00" is 2.4 times as wide as the font size. */
+.screen .time,
+.screen .longTime {
+  color: var(--yellow);
+  font-family: var(--font-heading);
+  font-size: min(176px, (100vw - 48px) / 1.94);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.screen .longTime {
+  font-size: min(176px, (100vw - 48px) / 2.5);
+}
+
+.screen .asks {
+  margin-top: 24px;
+  font-size: 44px;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.screen .how {
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+.screen .spy {
+  margin-top: 14px;
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .screen {
+    justify-content: center;
+    width: 100%;
+    max-width: 608px;
+    margin: 0 auto;
+    padding: 56px 24px;
+    font-size: 20px;
+  }
+
+  .screen .tip,
+  .screen .how {
+    display: none;
+  }
+
+  .text {
+    margin: 0;
+  }
+
+  .screen .time,
+  .screen .longTime {
+    font-size: 232px;
+    line-height: 0.85;
+  }
+
+  .screen .asks {
+    margin-top: 20px;
+    font-size: 52px;
+  }
+
+  .screen .spy {
+    margin-top: 20px;
+  }
+
+  .actions {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}

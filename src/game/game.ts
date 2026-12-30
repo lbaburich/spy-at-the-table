@@ -1,9 +1,11 @@
-import type { Action, Deal, Game, Settings } from './types';
+import { pauseClock, resumeClock, startClock } from './clock';
+import type { Action, Clock, Deal, Game, Settings } from './types';
 
 export const MIN_ROUND_MINUTES = 1;
 export const MAX_ROUND_MINUTES = 30;
 const DEFAULT_ROUND_MINUTES = 8;
 const HANDOVER_MS = 15_000;
+const MINUTE_MS = 60_000;
 
 export const initialGame: Game = {
   screen: 'setup',
@@ -12,6 +14,10 @@ export const initialGame: Game = {
 
 function handover(settings: Settings, deal: Deal, playerIndex: number, now: number): Game {
   return { screen: 'handover', settings, deal, playerIndex, endsAt: now + HANDOVER_MS };
+}
+
+function withClock(game: Game & { screen: 'round' }, clock: Clock): Game {
+  return clock === game.clock ? game : { ...game, clock };
 }
 
 /** The next game. An action that does not belong to the screen changes nothing. */
@@ -35,9 +41,24 @@ export function play(game: Game, action: Action): Game {
     case 'passOn': {
       if (game.screen !== 'card') return game;
       const next = game.playerIndex + 1;
-      // The last player keeps the card until the round screen exists.
-      if (next >= game.settings.players.length) return game;
+      if (next >= game.settings.players.length) {
+        const { settings, deal } = game;
+        const clock = startClock(settings.roundMinutes * MINUTE_MS, action.now);
+        return { screen: 'round', settings, deal, clock };
+      }
       return handover(game.settings, game.deal, next, action.now);
+    }
+
+    case 'pause':
+      return game.screen === 'round' ? withClock(game, pauseClock(game.clock, action.now)) : game;
+
+    case 'resume':
+      return game.screen === 'round' ? withClock(game, resumeClock(game.clock, action.now)) : game;
+
+    case 'endRound': {
+      if (game.screen !== 'round') return game;
+      const { settings, deal } = game;
+      return { screen: 'accuse', settings, deal };
     }
   }
 }

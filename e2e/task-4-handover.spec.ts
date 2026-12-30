@@ -122,9 +122,7 @@ test('players come up in the order entered, by tapping', async ({ page }) => {
     await tap(page, doneButton(page));
   }
 
-  // The round comes next, and is not built yet: the last player stays on their card.
-  await expect(page.getByText('Player 3 of 3')).toBeVisible();
-  await expect(doneButton(page)).toBeVisible();
+  await expect(page.getByRole('timer')).toBeVisible();
 });
 
 test('a tap as the time runs out does not skip a player', async ({ page, hasTouch }) => {

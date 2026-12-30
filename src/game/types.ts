@@ -9,14 +9,25 @@ export interface Deal {
   firstAskerIndex: number;
 }
 
+// Running: endsAt is set. Paused: endsAt is null and remainingMs holds the rest.
+export interface Clock {
+  endsAt: number | null; // milliseconds, as from Date.now()
+  remainingMs: number;
+}
+
 export type Game =
   | { screen: 'setup'; settings: Settings }
   | { screen: 'handover'; settings: Settings; deal: Deal; playerIndex: number; endsAt: number }
-  | { screen: 'card'; settings: Settings; deal: Deal; playerIndex: number; hasLooked: boolean };
+  | { screen: 'card'; settings: Settings; deal: Deal; playerIndex: number; hasLooked: boolean }
+  | { screen: 'round'; settings: Settings; deal: Deal; clock: Clock }
+  | { screen: 'accuse'; settings: Settings; deal: Deal };
 
 export type Action =
   | { type: 'changeSettings'; settings: Settings }
   | { type: 'start'; deal: Deal; now: number }
   | { type: 'handoverDone' }
   | { type: 'looked' }
-  | { type: 'passOn'; now: number };
+  | { type: 'passOn'; now: number }
+  | { type: 'pause'; now: number }
+  | { type: 'resume'; now: number }
+  | { type: 'endRound' };

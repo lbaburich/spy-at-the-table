@@ -1,8 +1,10 @@
 import { useReducer } from 'react';
 import { deal } from '../game/deal';
 import { initialGame, play } from '../game/game';
+import { AccuseScreen } from '../screens/AccuseScreen';
 import { CardScreen } from '../screens/CardScreen';
 import { HandoverScreen } from '../screens/HandoverScreen';
+import { RoundScreen } from '../screens/RoundScreen';
 import { SetupScreen } from '../screens/SetupScreen';
 
 export function App() {
@@ -24,6 +26,27 @@ export function App() {
   }
 
   const { players } = game.settings;
+
+  if (game.screen === 'round') {
+    return (
+      <RoundScreen
+        firstAsker={players[game.deal.firstAskerIndex] ?? ''}
+        clock={game.clock}
+        onPause={() => {
+          dispatch({ type: 'pause', now: Date.now() });
+        }}
+        onResume={() => {
+          dispatch({ type: 'resume', now: Date.now() });
+        }}
+        onEndRound={() => {
+          dispatch({ type: 'endRound' });
+        }}
+      />
+    );
+  }
+
+  if (game.screen === 'accuse') return <AccuseScreen />;
+
   const player = {
     name: players[game.playerIndex] ?? '',
     playerNumber: game.playerIndex + 1,
