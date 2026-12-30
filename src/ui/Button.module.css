@@ -1,0 +1,39 @@
+.main,
+.outline {
+  min-height: 60px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 8px;
+  font-family: var(--font-text);
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.main {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.main:disabled {
+  background: var(--panel);
+  color: var(--grey);
+  cursor: default;
+}
+
+.outline {
+  border: 2px solid var(--black);
+  background: transparent;
+  color: var(--black);
+}
+
+.main:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.outline:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}

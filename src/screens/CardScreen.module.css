@@ -1,0 +1,73 @@
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.text,
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.text p,
+.heading {
+  margin: 0;
+}
+
+.screen .heading {
+  font-size: 72px;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.phoneOnly {
+  font-size: 20px;
+}
+
+.pcOnly {
+  display: none;
+}
+
+.actions {
+  margin-top: auto;
+}
+
+@media (min-width: 900px) {
+  .screen {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    padding: 56px 24px;
+    font-size: 20px;
+  }
+
+  .text,
+  .actions {
+    flex: 0 1 488px;
+  }
+
+  .screen .heading {
+    font-size: 88px;
+    line-height: 0.95;
+  }
+
+  .actions {
+    margin-top: 0;
+  }
+
+  .phoneOnly {
+    display: none;
+  }
+
+  .pcOnly {
+    display: block;
+  }
+}

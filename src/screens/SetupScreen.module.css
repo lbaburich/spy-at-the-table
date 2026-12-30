@@ -163,26 +163,9 @@
   text-align: center;
 }
 
-.start {
-  min-height: 60px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--yellow);
-  color: var(--black);
-  font-family: var(--font-text);
-  font-size: 20px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.start:disabled {
-  background: var(--panel);
-  color: var(--grey);
-  cursor: default;
-}
-
-.screen button:focus-visible,
+.remove:focus-visible,
+.add:focus-visible,
+.step:focus-visible,
 .input:focus-visible {
   outline: 3px solid var(--yellow);
   outline-offset: 2px;

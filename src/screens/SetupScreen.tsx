@@ -8,6 +8,7 @@ import {
   MIN_PLAYERS,
 } from '../game/players';
 import type { Settings } from '../game/types';
+import { Button } from '../ui/Button';
 import styles from './SetupScreen.module.css';
 import { useSecondTap } from './useSecondTap';
 
@@ -22,9 +23,10 @@ const MESSAGES: Record<Refusal, string> = {
 interface SetupScreenProps {
   settings: Settings;
   onChange: (settings: Settings) => void;
+  onStart: () => void;
 }
 
-export function SetupScreen({ settings, onChange }: SetupScreenProps) {
+export function SetupScreen({ settings, onChange, onStart }: SetupScreenProps) {
   const [name, setName] = useState('');
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const nameField = useRef<HTMLInputElement>(null);
@@ -154,9 +156,9 @@ export function SetupScreen({ settings, onChange }: SetupScreenProps) {
           </button>
         </div>
         {tooFew && <p className={styles.hint}>Add at least {MIN_PLAYERS} players.</p>}
-        <button type="button" className={styles.start} disabled={tooFew}>
+        <Button look="main" disabled={tooFew} onClick={onStart}>
           Start the round
-        </button>
+        </Button>
       </div>
     </main>
   );

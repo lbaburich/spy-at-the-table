@@ -3,18 +3,19 @@ export interface Settings {
   roundMinutes: number; // 1 to 30, starts at 8
 }
 
-export interface Game {
-  screen: 'setup';
-  settings: Settings;
-}
-
-export interface Action {
-  type: 'changeSettings';
-  settings: Settings;
-}
-
 export interface Deal {
   location: string;
   spyIndex: number; // position in settings.players
   firstAskerIndex: number;
 }
+
+export type Game =
+  | { screen: 'setup'; settings: Settings }
+  | { screen: 'handover'; settings: Settings; deal: Deal; playerIndex: number; endsAt: number }
+  | { screen: 'card'; settings: Settings; deal: Deal; playerIndex: number; hasLooked: boolean };
+
+export type Action =
+  | { type: 'changeSettings'; settings: Settings }
+  | { type: 'start'; deal: Deal; now: number }
+  | { type: 'handoverDone' }
+  | { type: 'passOn'; now: number };

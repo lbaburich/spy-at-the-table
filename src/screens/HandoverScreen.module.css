@@ -1,0 +1,76 @@
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+}
+
+.screen p,
+.name,
+.longName {
+  margin: 0;
+}
+
+.position {
+  color: var(--grey);
+}
+
+.arrow {
+  flex: none;
+  fill: var(--yellow);
+}
+
+.arrow path {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 13;
+}
+
+.screen .pass {
+  margin: 12px 0 4px;
+  font-size: 24px;
+}
+
+.screen .name,
+.screen .longName {
+  font-size: 104px;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+/* A long name at the large size breaks mid-word and pushes the button off the phone. */
+.screen .longName {
+  font-size: 64px;
+}
+
+/* Keeps the countdown and the button at the bottom of the phone. */
+.countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: auto !important;
+  font-size: 20px;
+}
+
+.seconds {
+  color: var(--yellow);
+  font-family: var(--font-heading);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  .screen {
+    justify-content: center;
+    width: 100%;
+    max-width: 608px;
+    margin: 0 auto;
+    padding: 56px 24px;
+  }
+
+  .countdown {
+    margin-top: 20px !important;
+  }
+}
