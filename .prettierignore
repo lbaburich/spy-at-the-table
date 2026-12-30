@@ -1,0 +1,6 @@
+backlog/
+evidence/
+docs/
+.claude/
+dist/
+*.md

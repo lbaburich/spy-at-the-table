@@ -1,0 +1,13 @@
+# Local planning and proof, kept on this computer only
+backlog/
+evidence/
+
+# Tools
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.local
+.env
+.env.*
+.DS_Store
