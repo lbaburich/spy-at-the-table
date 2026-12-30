@@ -1,7 +1,16 @@
+import { useReducer } from 'react';
+import { initialGame, play } from '../game/game';
+import { SetupScreen } from '../screens/SetupScreen';
+
 export function App() {
+  const [game, dispatch] = useReducer(play, initialGame);
+
   return (
-    <main>
-      <h1>Who is playing?</h1>
-    </main>
+    <SetupScreen
+      settings={game.settings}
+      onChange={(settings) => {
+        dispatch({ type: 'changeSettings', settings });
+      }}
+    />
   );
 }

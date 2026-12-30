@@ -1,0 +1,229 @@
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100dvh;
+}
+
+.intro,
+.roster,
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Keeps the round length and the start button at the bottom of the phone. */
+.controls {
+  margin-top: auto;
+}
+
+.intro p,
+.hint {
+  margin: 0;
+  color: var(--grey);
+}
+
+.pcOnly {
+  display: none;
+}
+
+.players {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding-left: 16px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.number {
+  width: 14px;
+  color: var(--grey);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.remove {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  fill: none;
+  stroke: var(--grey);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--grey);
+  font-size: 16px;
+}
+
+.field {
+  display: flex;
+  gap: 8px;
+}
+
+.input,
+.add {
+  box-sizing: border-box;
+  height: 52px;
+  border-radius: 8px;
+  font-family: var(--font-text);
+  font-size: 18px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  border: 2px solid var(--grey);
+  background: var(--black);
+  color: var(--white);
+  font-weight: 500;
+}
+
+.add {
+  width: 84px;
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.message {
+  margin: 0;
+}
+
+.message:not(:empty) {
+  margin-top: 6px;
+}
+
+.length {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lengthLabel {
+  flex: 1;
+}
+
+.step {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--white);
+  font-family: var(--font-text);
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.step[aria-disabled='true'] {
+  color: var(--grey);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.minutes {
+  display: flex;
+  justify-content: center;
+  width: 56px;
+  font-weight: 600;
+  /* "30 min" is a little wider than this on the PC, and spills evenly into the gaps. */
+  white-space: nowrap;
+}
+
+.hint {
+  text-align: center;
+}
+
+.start {
+  min-height: 60px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-text);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.start:disabled {
+  background: var(--panel);
+  color: var(--grey);
+  cursor: default;
+}
+
+.screen button:focus-visible,
+.input:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  /* Two columns, each centred: the list on the right, the rest on the left. */
+  .screen {
+    display: grid;
+    grid-template:
+      '. roster' 1fr
+      'intro roster' auto
+      'controls roster' auto
+      '. roster' 1fr / minmax(0, 488px) minmax(0, 488px);
+    justify-content: center;
+    column-gap: 64px;
+    row-gap: 0;
+    padding: 56px 24px;
+    font-size: 20px;
+  }
+
+  .intro {
+    grid-area: intro;
+    margin-bottom: 20px;
+  }
+
+  .roster {
+    grid-area: roster;
+    align-self: center;
+  }
+
+  .controls {
+    grid-area: controls;
+    margin-top: 0;
+  }
+
+  .phoneOnly {
+    display: none;
+  }
+
+  .pcOnly {
+    display: block;
+  }
+}
