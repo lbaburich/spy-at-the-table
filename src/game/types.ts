@@ -12,3 +12,9 @@ export interface Action {
   type: 'changeSettings';
   settings: Settings;
 }
+
+export interface Deal {
+  location: string;
+  spyIndex: number; // position in settings.players
+  firstAskerIndex: number;
+}
