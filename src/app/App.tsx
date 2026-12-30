@@ -45,6 +45,12 @@ export function App() {
   return (
     <CardScreen
       {...player}
+      location={game.playerIndex === game.deal.spyIndex ? null : game.deal.location}
+      nextName={players[game.playerIndex + 1] ?? null}
+      hasLooked={game.hasLooked}
+      onLooked={() => {
+        dispatch({ type: 'looked' });
+      }}
       onPassOn={() => {
         dispatch({ type: 'passOn', now: Date.now() });
       }}

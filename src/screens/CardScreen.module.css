@@ -6,6 +6,9 @@
   min-height: 100dvh;
   background: var(--yellow);
   color: var(--black);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .text,
@@ -27,7 +30,7 @@
   overflow-wrap: anywhere;
 }
 
-.phoneOnly {
+.hint {
   font-size: 20px;
 }
 
@@ -35,8 +38,48 @@
   display: none;
 }
 
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card p,
+.location {
+  margin: 0;
+}
+
+.intro {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/*
+ * One size for every card, so nobody can tell them apart. It is 72px where "Supermarket", the
+ * longest word, fits: that word is 5.25 times as wide as the font size. The height is two lines.
+ */
+.card .location {
+  min-height: 1.97em;
+  font-size: min(72px, (100vw - 48px) / 5.3);
+  line-height: 0.98;
+}
+
+.card .hint {
+  max-width: 440px;
+}
+
 .actions {
   margin-top: auto;
+}
+
+/* Without touch-action, a finger that slides would scroll the page and end the hold. */
+.actions .hold {
+  touch-action: none;
+}
+
+.actions .large {
+  min-height: 132px;
+  font-size: 24px;
 }
 
 @media (min-width: 900px) {
@@ -61,6 +104,33 @@
 
   .actions {
     margin-top: 0;
+  }
+
+  .open {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .open .card,
+  .open .actions {
+    flex: none;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* On the PC the hold button stays the main one after looking, and "Done" is the quiet one. */
+  .actions .hold {
+    min-height: 132px;
+    border: 0;
+    background: var(--black);
+    color: var(--white);
+    font-size: 24px;
+  }
+
+  .actions .done {
+    border: 2px solid var(--black);
+    background: transparent;
+    color: var(--black);
   }
 
   .phoneOnly {

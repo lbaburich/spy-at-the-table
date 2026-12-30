@@ -23,6 +23,7 @@ const setup: Game = { screen: 'setup', settings };
 const playAll = (...actions: Action[]) => actions.reduce(play, setup);
 const start: Action = { type: 'start', deal, now: 1000 };
 const handoverDone: Action = { type: 'handoverDone' };
+const looked: Action = { type: 'looked' };
 const passOn: Action = { type: 'passOn', now: 50_000 };
 
 test('start hands the phone to the first player for 15 seconds', () => {
@@ -41,6 +42,21 @@ test('handoverDone opens the card of the same player, not yet looked at', () => 
     settings,
     deal,
     playerIndex: 0,
+    hasLooked: false,
+  });
+});
+
+test('looked remembers that the player has seen their card', () => {
+  const card = playAll(start, handoverDone);
+
+  expect(play(card, looked)).toEqual({ ...card, hasLooked: true });
+  expect(card).toMatchObject({ hasLooked: false });
+});
+
+test('the next player has not looked yet', () => {
+  expect(playAll(start, handoverDone, looked, passOn, handoverDone)).toMatchObject({
+    screen: 'card',
+    playerIndex: 1,
     hasLooked: false,
   });
 });
@@ -68,6 +84,8 @@ test('an action that does not belong to the screen changes nothing', () => {
 
   expect(play(setup, handoverDone)).toBe(setup);
   expect(play(setup, passOn)).toBe(setup);
+  expect(play(setup, looked)).toBe(setup);
+  expect(play(handover, looked)).toBe(handover);
   expect(play(handover, passOn)).toBe(handover);
   expect(play(handover, start)).toBe(handover);
   expect(play(handover, { type: 'changeSettings', settings })).toBe(handover);

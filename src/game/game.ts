@@ -29,6 +29,9 @@ export function play(game: Game, action: Action): Game {
       return { screen: 'card', settings, deal, playerIndex, hasLooked: false };
     }
 
+    case 'looked':
+      return game.screen === 'card' && !game.hasLooked ? { ...game, hasLooked: true } : game;
+
     case 'passOn': {
       if (game.screen !== 'card') return game;
       const next = game.playerIndex + 1;

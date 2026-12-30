@@ -1,10 +1,10 @@
-import { expect, type Page, test, type TestInfo } from '@playwright/test';
+import { expect, type Locator, type Page, test, type TestInfo } from '@playwright/test';
 import { LOCATIONS } from '../src/game/locations';
 
 const names = ['Ana', 'Marko', 'Petra'];
 const START_TIME = new Date('2026-01-01T12:00:00Z');
 
-const passOnButton = (page: Page) => page.getByRole('button', { name: 'Pass on' });
+const doneButton = (page: Page) => page.getByRole('button', { name: /^Done/ });
 const haveIt = (page: Page, name: string) =>
   page.getByRole('button', { name: `I am ${name}, I have it` });
 const handoverOf = (page: Page, name: string) => page.getByRole('heading', { name, exact: true });
@@ -20,8 +20,14 @@ async function startRound(page: Page, players = names) {
   await page.getByRole('button', { name: 'Start the round' }).click();
 }
 
+// "Done" appears once the player has looked at their card.
+async function look(page: Page) {
+  await tap(page, page.getByRole('button', { name: "Can't hold? Show it for 5 seconds" }));
+  await page.clock.runFor(5000);
+}
+
 // A screen ignores taps in its first half second, and the clock stands still until it is moved.
-async function tap(page: Page, button: ReturnType<typeof passOnButton>) {
+async function tap(page: Page, button: Locator) {
   await page.clock.runFor(500);
   await button.click();
 }
@@ -31,7 +37,7 @@ async function tapAt(page: Page, x: number, y: number, touch: boolean) {
   else await page.mouse.click(x, y);
 }
 
-async function centre(button: ReturnType<typeof passOnButton>) {
+async function centre(button: Locator) {
   const box = await button.boundingBox();
   if (!box) throw new Error('the button is not shown');
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
@@ -99,7 +105,10 @@ test('players come up in the order entered, by waiting', async ({ page }) => {
     await expect(handoverOf(page, name)).toBeVisible();
     await page.clock.runFor(15_000);
     await expect(cardOf(page, name)).toBeVisible();
-    if (index < names.length - 1) await tap(page, passOnButton(page));
+    if (index < names.length - 1) {
+      await look(page);
+      await tap(page, doneButton(page));
+    }
   }
 });
 
@@ -109,11 +118,13 @@ test('players come up in the order entered, by tapping', async ({ page }) => {
   for (const name of names) {
     await tap(page, haveIt(page, name));
     await expect(cardOf(page, name)).toBeVisible();
-    await tap(page, passOnButton(page));
+    await look(page);
+    await tap(page, doneButton(page));
   }
 
   // The round comes next, and is not built yet: the last player stays on their card.
-  await expect(cardOf(page, 'Petra')).toBeVisible();
+  await expect(page.getByText('Player 3 of 3')).toBeVisible();
+  await expect(doneButton(page)).toBeVisible();
 });
 
 test('a tap as the time runs out does not skip a player', async ({ page, hasTouch }) => {
@@ -123,9 +134,9 @@ test('a tap as the time runs out does not skip a player', async ({ page, hasTouc
   await page.clock.runFor(15_000);
   await expect(cardOf(page, 'Ana')).toBeVisible();
   // The tap was meant for "I am Ana, I have it", and lands on the card screen.
-  const pass = await centre(passOnButton(page));
+  const option = await centre(page.getByRole('button', { name: "Can't hold?" }));
   await tapAt(page, x, y, hasTouch);
-  await tapAt(page, pass.x, pass.y, hasTouch);
+  await tapAt(page, option.x, option.y, hasTouch);
 
   await expect(cardOf(page, 'Ana')).toBeVisible();
 });
@@ -133,8 +144,9 @@ test('a tap as the time runs out does not skip a player', async ({ page, hasTouc
 test('a double tap does not skip a screen', async ({ page, hasTouch }) => {
   await startRound(page);
   await tap(page, haveIt(page, 'Ana'));
+  await look(page);
   await page.clock.runFor(500);
-  const pass = await centre(passOnButton(page));
+  const pass = await centre(doneButton(page));
 
   await tapAt(page, pass.x, pass.y, hasTouch);
   await expect(handoverOf(page, 'Marko')).toBeVisible();
@@ -171,10 +183,7 @@ test('the handover and the card follow the design', async ({ page }, testInfo) =
   await tap(page, haveIt(page, 'Ana'));
   await expect(page.getByRole('main')).toHaveCSS('background-color', 'rgb(255, 198, 26)');
   const heading = await cardOf(page, 'Ana').boundingBox();
-  const pass = await passOnButton(page).boundingBox();
-  if (!heading || !pass) throw new Error('a part of the screen is not shown');
-  if (pc) expect(pass.x).toBeGreaterThan(heading.x + heading.width);
-  else expect(pass.y + pass.height).toBe(812);
+  if (!heading) throw new Error('the heading is not shown');
   await expectNoOverflow(page);
   await attach(page, testInfo, 'hidden card');
 });

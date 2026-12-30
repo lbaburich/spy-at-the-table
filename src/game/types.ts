@@ -18,4 +18,5 @@ export type Action =
   | { type: 'changeSettings'; settings: Settings }
   | { type: 'start'; deal: Deal; now: number }
   | { type: 'handoverDone' }
+  | { type: 'looked' }
   | { type: 'passOn'; now: number };
