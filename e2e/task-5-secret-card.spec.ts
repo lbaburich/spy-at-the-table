@@ -393,8 +393,14 @@ test('"Done, start the round" leaves no card behind', async ({ page }) => {
   await expect(page.getByRole('timer')).toBeVisible();
   // The round screen speaks to the spy, so the whole-page check for that word does not fit here.
   await expect(page.getByText('You are')).toHaveCount(0);
+  // Every location is in the list of all of them, and nowhere else.
+  const text = await page.getByRole('main').evaluate((main) => {
+    const copy = main.cloneNode(true) as Element;
+    copy.querySelector('ul')?.remove();
+    return copy.textContent;
+  });
   for (const location of LOCATIONS) {
-    await expect(page.getByRole('main')).not.toContainText(location);
+    expect(text).not.toContain(location);
   }
 });
 

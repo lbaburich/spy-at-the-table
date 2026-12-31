@@ -6,6 +6,18 @@
   min-height: 100dvh;
 }
 
+.round {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.listOpen .round {
+  display: none;
+}
+
 .screen p {
   margin: 0;
 }
@@ -58,18 +70,35 @@
   gap: 20px;
 }
 
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
 @media (min-width: 900px) {
   .screen {
-    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    gap: 64px;
     width: 100%;
-    max-width: 608px;
+    max-width: 1088px;
     margin: 0 auto;
     padding: 56px 24px;
     font-size: 20px;
   }
 
+  /* As wide as the design, next to the list. The time is sized by this column. */
+  .round,
+  .listOpen .round {
+    container-type: inline-size;
+    display: flex;
+    flex: 1 1 440px;
+  }
+
   .screen .tip,
-  .screen .how {
+  .screen .how,
+  .screen .phoneOnly {
     display: none;
   }
 
@@ -79,8 +108,12 @@
 
   .screen .time,
   .screen .longTime {
-    font-size: 232px;
+    font-size: min(232px, 100cqi / 1.94);
     line-height: 0.85;
+  }
+
+  .screen .longTime {
+    font-size: min(232px, 100cqi / 2.5);
   }
 
   .screen .asks {
@@ -93,11 +126,12 @@
   }
 
   .actions {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  .actions > * {
-    flex: 1;
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

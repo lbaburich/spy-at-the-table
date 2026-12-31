@@ -167,10 +167,15 @@ test('the round screen shows no card', async ({ page }) => {
   await reachRound(page);
 
   await expect(page.getByText('You are')).toHaveCount(0);
+  // Every location is in the list of all of them, and nowhere else.
+  const text = await page.getByRole('main').evaluate((main) => {
+    const copy = main.cloneNode(true) as Element;
+    copy.querySelector('ul')?.remove();
+    return copy.textContent;
+  });
   for (const location of LOCATIONS) {
-    await expect(page.getByRole('main')).not.toContainText(location);
+    expect(text).not.toContain(location);
   }
-  await expect(page.getByText('All locations')).toHaveCount(0);
 });
 
 test('at 0 "Who is the spy?" opens', async ({ page }) => {
