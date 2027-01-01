@@ -419,7 +419,7 @@ test('back, forward and refresh do not bring the card back', async ({ page, fing
   await expectHidden(page);
 
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Who is playing?' })).toBeVisible();
+  await expect(holdButton(page)).toBeVisible();
   await expectHidden(page);
 });
 

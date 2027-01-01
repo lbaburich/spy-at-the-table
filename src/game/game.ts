@@ -5,7 +5,7 @@ export const MIN_ROUND_MINUTES = 1;
 export const MAX_ROUND_MINUTES = 30;
 const DEFAULT_ROUND_MINUTES = 8;
 const HANDOVER_MS = 15_000;
-const MINUTE_MS = 60_000;
+export const MINUTE_MS = 60_000;
 
 export const initialGame: Game = {
   screen: 'setup',

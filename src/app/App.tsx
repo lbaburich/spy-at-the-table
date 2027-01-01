@@ -1,4 +1,4 @@
-import { useReducer } from 'react';
+import { useLayoutEffect, useReducer } from 'react';
 import { deal } from '../game/deal';
 import { initialGame, play } from '../game/game';
 import { AccuseScreen } from '../screens/AccuseScreen';
@@ -7,9 +7,15 @@ import { CardScreen } from '../screens/CardScreen';
 import { HandoverScreen } from '../screens/HandoverScreen';
 import { RoundScreen } from '../screens/RoundScreen';
 import { SetupScreen } from '../screens/SetupScreen';
+import { loadGame, saveGame } from './storage';
 
 export function App() {
-  const [game, dispatch] = useReducer(play, initialGame);
+  const [game, dispatch] = useReducer(play, initialGame, (fresh) => loadGame() ?? fresh);
+
+  // Before the new screen is painted, so that a refresh never opens the screen before it.
+  useLayoutEffect(() => {
+    saveGame(game);
+  }, [game]);
 
   if (game.screen === 'setup') {
     return (
