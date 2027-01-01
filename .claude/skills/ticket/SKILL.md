@@ -1,6 +1,6 @@
 ---
 name: ticket
-description: Build one Spyfall ticket from start to an open pull request, or handle the review comments on it. Use when asked to do, start, implement or continue a ticket, such as "/ticket 3" or "implement TASK-3".
+description: Build one Spy at the Table ticket from start to an open pull request, or handle the review comments on it. Use when asked to do, start, implement or continue a ticket, such as "/ticket 3" or "implement TASK-3".
 argument-hint: "[ticket number]"
 ---
 

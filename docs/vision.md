@@ -1,6 +1,6 @@
 # Vision
 
-One phone replaces the Spyfall cards and the stopwatch. The talking stays at the table.
+Spy at the Table is a clone of the party game Spyfall. One phone replaces the cards and the stopwatch. The talking stays at the table.
 
 The screens are in `docs/design/`.
 
@@ -83,7 +83,7 @@ From the [rulebook](https://www.buffalolib.org/sites/default/files/gaming-unplug
 - **When a round ends, the phone only shows the answer.** The group votes out loud and keeps any score itself.
 - **There are 24 locations, a starting list written for this app.** The board game has 30.
 - **Names are remembered for the next round,** on this device only.
-- **"Spyfall" is the name of a published game.** The app needs another name before it is shared publicly.
+- **The app is called "Spy at the Table",** because "Spyfall" is the name of a published game. It is an unofficial clone and says so in the README.
 
 **The project**
 

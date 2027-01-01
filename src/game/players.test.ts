@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { addPlayer } from './players';
 
-const eight = ['Ana', 'Marko', 'Petra', 'Ivan', 'Sara', 'Luka', 'Maja', 'Dino'];
+const eight = ['Ana', 'Marko', 'Petra', 'Ivan', 'Sara', 'Tena', 'Maja', 'Dino'];
 
 test('a name is added at the end of the list', () => {
   expect(addPlayer(['Ana'], 'Marko')).toEqual({ ok: true, players: ['Ana', 'Marko'] });

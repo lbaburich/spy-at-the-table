@@ -2,7 +2,7 @@ import { chromium, expect, type Page, test, type TestInfo } from '@playwright/te
 
 const names = ['Ana', 'Marko', 'Petra'];
 const START_TIME = new Date('2026-01-01T12:00:00Z');
-const KEY = 'spyfall:v1';
+const KEY = 'spy-at-the-table:v1';
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true });
