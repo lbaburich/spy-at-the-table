@@ -20,7 +20,8 @@ export type Game =
   | { screen: 'handover'; settings: Settings; deal: Deal; playerIndex: number; endsAt: number }
   | { screen: 'card'; settings: Settings; deal: Deal; playerIndex: number; hasLooked: boolean }
   | { screen: 'round'; settings: Settings; deal: Deal; clock: Clock }
-  | { screen: 'accuse'; settings: Settings; deal: Deal };
+  | { screen: 'accuse'; settings: Settings; deal: Deal }
+  | { screen: 'answer'; settings: Settings; deal: Deal };
 
 export type Action =
   | { type: 'changeSettings'; settings: Settings }
@@ -30,4 +31,7 @@ export type Action =
   | { type: 'passOn'; now: number }
   | { type: 'pause'; now: number }
   | { type: 'resume'; now: number }
-  | { type: 'endRound' };
+  | { type: 'endRound' }
+  | { type: 'showAnswer' }
+  | { type: 'playAgain'; deal: Deal; now: number }
+  | { type: 'changePlayers' };

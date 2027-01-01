@@ -127,3 +127,42 @@ test('an action that does not belong to the screen changes nothing', () => {
   const paused = play(round, pause);
   expect(play(paused, pause)).toBe(paused);
 });
+
+const showAnswer: Action = { type: 'showAnswer' };
+const playAgain: Action = {
+  type: 'playAgain',
+  deal: { location: 'Bank', spyIndex: 2, firstAskerIndex: 0 },
+  now: 90_000,
+};
+const changePlayers: Action = { type: 'changePlayers' };
+const toAnswer = [...toLastCard, passOn, endRound, showAnswer];
+
+test('showAnswer opens the answer for the same deal', () => {
+  expect(playAll(...toAnswer)).toEqual({ screen: 'answer', settings, deal });
+});
+
+test('playAgain hands the phone to the first player with the new deal', () => {
+  expect(play(playAll(...toAnswer), playAgain)).toEqual({
+    screen: 'handover',
+    settings,
+    deal: { location: 'Bank', spyIndex: 2, firstAskerIndex: 0 },
+    playerIndex: 0,
+    endsAt: 105_000,
+  });
+});
+
+test('changePlayers opens setup with the same settings', () => {
+  expect(play(playAll(...toAnswer), changePlayers)).toEqual({ screen: 'setup', settings });
+});
+
+test('the answer actions belong only to their own screens', () => {
+  const round = playAll(...toLastCard, passOn);
+  const accuse = play(round, endRound);
+  const answer = play(accuse, showAnswer);
+
+  expect(play(round, showAnswer)).toBe(round);
+  expect(play(accuse, playAgain)).toBe(accuse);
+  expect(play(accuse, changePlayers)).toBe(accuse);
+  expect(play(answer, showAnswer)).toBe(answer);
+  expect(play(answer, endRound)).toBe(answer);
+});

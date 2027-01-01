@@ -2,6 +2,7 @@ import { useReducer } from 'react';
 import { deal } from '../game/deal';
 import { initialGame, play } from '../game/game';
 import { AccuseScreen } from '../screens/AccuseScreen';
+import { AnswerScreen } from '../screens/AnswerScreen';
 import { CardScreen } from '../screens/CardScreen';
 import { HandoverScreen } from '../screens/HandoverScreen';
 import { RoundScreen } from '../screens/RoundScreen';
@@ -45,7 +46,31 @@ export function App() {
     );
   }
 
-  if (game.screen === 'accuse') return <AccuseScreen />;
+  if (game.screen === 'accuse') {
+    return (
+      <AccuseScreen
+        onShowAnswer={() => {
+          dispatch({ type: 'showAnswer' });
+        }}
+      />
+    );
+  }
+
+  if (game.screen === 'answer') {
+    return (
+      <AnswerScreen
+        spy={players[game.deal.spyIndex] ?? ''}
+        location={game.deal.location}
+        onPlayAgain={() => {
+          const dealt = deal(players.length, Math.random);
+          dispatch({ type: 'playAgain', deal: dealt, now: Date.now() });
+        }}
+        onChangePlayers={() => {
+          dispatch({ type: 'changePlayers' });
+        }}
+      />
+    );
+  }
 
   const player = {
     name: players[game.playerIndex] ?? '',

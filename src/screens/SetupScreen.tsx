@@ -9,6 +9,7 @@ import {
 } from '../game/players';
 import type { Settings } from '../game/types';
 import { Button } from '../ui/Button';
+import { useSettled } from '../ui/useSettled';
 import styles from './SetupScreen.module.css';
 import { useSecondTap } from './useSecondTap';
 
@@ -33,6 +34,11 @@ export function SetupScreen({ settings, onChange, onStart }: SetupScreenProps) {
   const isSecondTap = useSecondTap();
   const { players, roundMinutes } = settings;
   const tooFew = players.length < MIN_PLAYERS;
+  // Names that are there from the start mean the group came from another screen. "Change players"
+  // sits where "Start the round" does, so the second half of a double tap must not start a round.
+  const [cameBack] = useState(players.length > 0);
+  const settled = useSettled();
+  const canStart = !cameBack || settled;
 
   function add(event: SubmitEvent) {
     event.preventDefault();
@@ -156,7 +162,14 @@ export function SetupScreen({ settings, onChange, onStart }: SetupScreenProps) {
           </button>
         </div>
         {tooFew && <p className={styles.hint}>Add at least {MIN_PLAYERS} players.</p>}
-        <Button look="main" disabled={tooFew} onClick={onStart}>
+        <Button
+          look="main"
+          disabled={tooFew}
+          aria-disabled={tooFew || !canStart}
+          onClick={() => {
+            if (canStart) onStart();
+          }}
+        >
           Start the round
         </Button>
       </div>

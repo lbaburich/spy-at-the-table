@@ -60,5 +60,17 @@ export function play(game: Game, action: Action): Game {
       const { settings, deal } = game;
       return { screen: 'accuse', settings, deal };
     }
+
+    case 'showAnswer': {
+      if (game.screen !== 'accuse') return game;
+      const { settings, deal } = game;
+      return { screen: 'answer', settings, deal };
+    }
+
+    case 'playAgain':
+      return game.screen === 'answer' ? handover(game.settings, action.deal, 0, action.now) : game;
+
+    case 'changePlayers':
+      return game.screen === 'answer' ? { screen: 'setup', settings: game.settings } : game;
   }
 }

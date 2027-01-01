@@ -2,19 +2,40 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 20px;
   min-height: 100dvh;
 }
 
+.screen p {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* With the automatic margin of the button, keeps the text in the middle of the room that is left. */
 .screen .heading {
+  margin-top: auto;
   font-size: 88px;
   line-height: 0.92;
 }
 
+.screen .show {
+  margin-top: auto;
+}
+
 @media (min-width: 900px) {
   .screen {
+    justify-content: center;
     width: 100%;
     max-width: 608px;
     margin: 0 auto;
+    padding: 56px 24px;
+  }
+
+  .screen .heading {
+    margin-top: 0;
+  }
+
+  .screen .show {
+    margin-top: 20px;
   }
 }
