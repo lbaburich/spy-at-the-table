@@ -12,6 +12,7 @@ const names = ['Ana', 'Marko', 'Petra'];
 const START_TIME = new Date('2026-01-01T12:00:00Z');
 const FIRST_LOCATION = LOCATIONS[0] ?? '';
 const LOCATION_HINT = 'One player does not know this. Prove you belong without naming it.';
+const APP_NAME = 'Spy at the Table';
 const SPY_HINT = 'Everyone else knows the location. Blend in and work it out.';
 
 interface Finger {
@@ -109,7 +110,9 @@ const spyCard = (page: Page) => page.getByRole('heading', { name: 'Spy', exact: 
 // Reads the whole page, not only what is visible.
 async function expectHidden(page: Page) {
   await expect(page.getByText('You are')).toHaveCount(0);
-  const html = (await page.content()).replaceAll('Spyfall', '').replaceAll('spyfall', '');
+  await expect(page).toHaveTitle(APP_NAME);
+  // The app name holds the word "Spy". Only the page title may say it, and only word for word.
+  const html = (await page.content()).replace(`<title>${APP_NAME}</title>`, '');
   // The scripts and styles that the dev server adds are not the page the players see.
   const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '');
   for (const secret of [...LOCATIONS, 'spy', LOCATION_HINT, SPY_HINT]) {

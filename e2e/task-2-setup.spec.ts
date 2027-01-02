@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
-const names = ['Ana', 'Marko', 'Petra', 'Ivan', 'Sara', 'Luka', 'Maja', 'Dino'];
+const names = ['Ana', 'Marko', 'Petra', 'Ivan', 'Sara', 'Tena', 'Maja', 'Dino'];
 
 async function add(page: Page, name: string) {
   const field = page.getByRole('textbox', { name: 'Player name' });

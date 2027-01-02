@@ -1,6 +1,6 @@
-# Spyfall
+# Spy at the Table
 
-A pass-the-phone Spyfall game. One phone shows each player a secret card, then runs the clock while they talk. It is a React app that runs only in the browser: no server, no accounts, no secrets.
+A pass-the-phone game, and an unofficial clone of the party game Spyfall. One phone shows each player a secret card, then runs the clock while they talk. It is a React app that runs only in the browser: no server, no accounts, no secrets.
 
 ## Where to look
 

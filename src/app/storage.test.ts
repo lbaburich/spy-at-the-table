@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { Deal, Game, Settings } from '../game/types';
 import { loadGame, saveGame } from './storage';
 
-const KEY = 'spyfall:v1';
+const KEY = 'spy-at-the-table:v1';
 const settings: Settings = { players: ['Ana', 'Marko', 'Petra'], roundMinutes: 8 };
 const deal: Deal = { location: 'Bank', spyIndex: 1, firstAskerIndex: 2 };
 
@@ -38,7 +38,7 @@ test.each(games)('a saved $screen screen loads as it was', (game) => {
   expect(loadGame()).toEqual(game);
 });
 
-test('the game is saved under spyfall:v1', () => {
+test('the game is saved under spy-at-the-table:v1', () => {
   saveGame({ screen: 'setup', settings });
 
   expect([...saved.keys()]).toEqual([KEY]);

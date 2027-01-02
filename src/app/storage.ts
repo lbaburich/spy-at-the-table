@@ -3,7 +3,7 @@ import { LOCATIONS } from '../game/locations';
 import { MAX_NAME_LENGTH, MAX_PLAYERS, MIN_PLAYERS } from '../game/players';
 import type { Clock, Deal, Game, Settings } from '../game/types';
 
-const KEY = 'spyfall:v1';
+const KEY = 'spy-at-the-table:v1';
 
 export function saveGame(game: Game): void {
   try {
